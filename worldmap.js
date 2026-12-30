@@ -124,7 +124,7 @@ function snowArt(g,k){const r=SNO.rw-SNO.x,W=TOWN,R=mRnd(11),lo=estBy('lodge');i
  if(k>.5)for(let i=0;i<170;i++){const x=-345+R()*400,z=-250+R()*627;if(x>-20&&z>76||Math.abs(x+20)<30&&z<-30||z>-8&&z<186&&x<-50||x>58||z>186&&x<-56||hyp(x+30,z-36)<22||hyp(x,z)<30||z<-26&&Math.abs(x+16)<26||estNear(SNO.x+x,SNO.z+z,7))continue;mTree(g,x,z,2+R()*1.4,'#4f8a68','#dcebea')}}
 
 /* the picture for the little map */
-let base,big=null;const MAPS=LITE?1.3:2.2,MX=WB.x0-4,MZ=WB.z0-4;
+let base,big=null;const MAPS=TINY?.9:LITE?1.3:2.2,MX=WB.x0-4,MZ=WB.z0-4;
 function drawBase(){base=document.createElement('canvas');base.width=(WB.x1-WB.x0+8)*MAPS;base.height=(WB.z1-WB.z0+8)*MAPS;const g=base.getContext('2d');g.fillStyle='#5bb4d4';g.fillRect(0,0,base.width,base.height);g.setTransform(MAPS,0,0,MAPS,-MX*MAPS,-MZ*MAPS);cityArt(g,1.2)}
 zoneMap=function(g,s){const z=zoneOf(P.x,P.z);if(!z)return;g.save();g.scale(s,s);g.translate(z.x-P.x,z.z-P.z);z===ISL?isleArt(g,1):snowArt(g,1);g.restore()};
 

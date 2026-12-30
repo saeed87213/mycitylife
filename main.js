@@ -195,7 +195,7 @@ $('tipX').addEventListener('click',()=>{const q=TIPS[SET.tut];if(q&&q.go)mark=nu
 function letGo(){inp.fire=inp.up=inp.dn=false;DV.hu=DV.hd=0;P.aimOn=false;P.windT=0;st=lk=null;for(const k in held)delete held[k];for(const k in keys)delete keys[k];inp.x=inp.y=0;inp.gas=inp.brake=false;if(gym)gym.hold=false;$('stick').classList.remove('on');$('stick').firstChild.style.transform=''}
 addEventListener('blur',letGo);document.addEventListener('visibilitychange',()=>{if(document.hidden){letGo();save()}});
 
-async function boot(){ren=new T.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance'});ren.setPixelRatio(1);ren.outputEncoding=T.sRGBEncoding;ren.toneMapping=T.ACESFilmicToneMapping;ren.toneMappingExposure=1.12;ren.shadowMap.enabled=true;ren.shadowMap.type=T.PCFShadowMap;ren.shadowMap.autoUpdate=false;cam=new T.PerspectiveCamera(60,1,.25,900);camP=new T.Vector3(8,9,20);camL=new T.Vector3(0,1,40);size();addEventListener('resize',()=>{if(!TYPB.on)size()});
+async function boot(){ren=new T.WebGLRenderer({canvas:cv,antialias:!TINY,powerPreference:'high-performance'});ren.setPixelRatio(1);ren.outputEncoding=T.sRGBEncoding;ren.toneMapping=T.ACESFilmicToneMapping;ren.toneMappingExposure=1.12;ren.shadowMap.enabled=!TINY;ren.shadowMap.type=T.PCFShadowMap;ren.shadowMap.autoUpdate=false;cam=new T.PerspectiveCamera(60,1,.25,900);camP=new T.Vector3(8,9,20);camL=new T.Vector3(0,1,40);size();addEventListener('resize',()=>{if(!TYPB.on)size()});
  const tick=async p=>{$('lb').firstChild.style.width=Math.round(p*100)+'%';await new Promise(r=>setTimeout(r))};
  await loadPeople(tick);makeBlobs();partInit();await startMenu()}
 /* your person walks from the first screen into the game */

@@ -39,6 +39,8 @@ const saveSet=()=>{try{localStorage.setItem(SETKEY,JSON.stringify(SET))}catch(e)
 
 /* a phone closes the page when it uses too much memory (an iPhone does not say how much it has), so phones get fewer corners and smaller pictures */
 const LITE=/iPhone|iPad|iPod|Android|Mobile/i.test(navigator.userAgent)||navigator.maxTouchPoints>1&&Math.min(screen.width,screen.height)<1100;
+/* extra light: for Android phones, and for any phone where loading stopped half way before */
+const TINY=(()=>{if(!LITE)return false;try{if(localStorage.getItem('mcl-ld'))localStorage.setItem('mcl-tiny','1');if(localStorage.getItem('mcl-tiny'))return true}catch(e){}return/Android/i.test(navigator.userAgent)})();
 /* merge many coloured primitives into one mesh: few draw calls, fast on phones */
 const flat=g=>{const n=g.index?g.toNonIndexed():g;return n};
 const BOX=flat(new T.BoxGeometry(1,1,1)),CYL=flat(new T.CylinderGeometry(1,1,1,12)),SPH=flat(new T.SphereGeometry(1,12,9)),LOW=flat(new T.IcosahedronGeometry(1,1)),CON=flat(new T.ConeGeometry(1,1,10)),DISC=flat(new T.CircleGeometry(1,28)),TOR=flat(new T.TorusGeometry(1,.12,6,18));
@@ -149,4 +151,4 @@ vec3 gT=gC*vec3(.42,.66,1.04),gS=mix(gC*1.12,gT,smoothstep(.02,.62,gR.y));float 
 float gB=.05+.17*gh(gK),gW=step(.32,fract(gA*4.))*step(.4,fract(gR.y*46.));if(gR.y<gB)gS=gC*mix(.34,.5,gh(gK+7.))*mix(vec3(1.),vec3(.72,.84,.95),gW);if(gR.y<-.015)gS=gC*.36;
 float gL=(vGP.x+vGP.z)*.42+vGP.y*.55,gQ=smoothstep(.0,.05,fract(gL*.31))*(1.-smoothstep(.2,.26,fract(gL*.31)))+.6*smoothstep(.34,.36,fract(gL*.31))*(1.-smoothstep(.4,.43,fract(gL*.31)));
 float gM=mix(.22+.78*gF,.03+.3*gF,gin);gl_FragColor=vec4(mix(outgoingLight*.9,gS,clamp(gM*1.7,0.,1.))+gC*gQ*.10*(1.-gin),clamp(max(diffuseColor.a,gM)+gQ*.07*(1.-gin),0.,.94));`)};
-const ctex=(w,h,f)=>{const c=document.createElement('canvas'),s=LITE&&Math.max(w,h)>=512?.5:1;c.width=w*s;c.height=h*s;const g=c.getContext('2d');if(s<1)g.scale(s,s);f(g,w,h);const t=new T.CanvasTexture(c);t.anisotropy=4;t.encoding=T.sRGBEncoding;return t};
+const ctex=(w,h,f)=>{const c=document.createElement('canvas'),s=TINY&&Math.max(w,h)>=512?.25:(LITE&&Math.max(w,h)>=512)||(TINY&&Math.max(w,h)>=256)?.5:1;c.width=w*s;c.height=h*s;const g=c.getContext('2d');if(s<1)g.scale(s,s);f(g,w,h);const t=new T.CanvasTexture(c);t.anisotropy=4;t.encoding=T.sRGBEncoding;return t};
